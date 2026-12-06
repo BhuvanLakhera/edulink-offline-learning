@@ -1,5 +1,8 @@
 # Continuation architecture
 
-The harness models one offline payload as a file. A local source provides a candidate file and the operator provides its expected SHA-256. The importer streams to a temporary sibling file, verifies the digest, flushes the bytes and atomically replaces the active file. Readers use the stable active path. A failed copy removes the staging file and leaves the previous complete file available.
+1. An operator provides a binary stream and an expected SHA-256 from a trusted publisher.
+2. The installer writes chunks to a unique temporary sibling of the active file. The old file remains readable at its stable path.
+3. The installer verifies the complete digest, flushes the payload, and calls `os.replace` on the same filesystem. A recoverable failure removes the staging file.
+4. A new reader opening the active path after a successful replacement sees the new complete bundle. A reader that already holds the old file may continue reading it where the OS allows replacement. A Windows handle can prevent replacement. In that case the old path remains available and retry is possible after the handle closes.
 
-This is a reconstructed synchronization boundary. Connecting it to Kolibri channel import and validating it on Raspberry Pi hardware are separate integration steps. The original Raspberry Pi configuration and course materials are held outside this workspace.
+The installer assumes a local filesystem that supports atomic replacement. Serve only the intended active path or exclude staging files from the serving layer. The test bench observes the active path using a local HTTP server. The continuation has not been wired into the original networking, scheduler or Kolibri channel import.

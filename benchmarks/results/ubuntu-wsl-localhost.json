@@ -1,0 +1,297 @@
+{
+  "environment": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "3.10.12"
+  },
+  "config": {
+    "payload_bytes": 1048576,
+    "workers": 4,
+    "requests_per_phase": 40,
+    "rounds": 3
+  },
+  "samples": [
+    {
+      "round": 1,
+      "implementation": "direct_write",
+      "before": {
+        "requests": 40,
+        "valid_payloads": 40,
+        "failures": 0,
+        "success_rate": 1.0,
+        "requests_per_second": 296.09,
+        "latency_ms": {
+          "median": 11.6,
+          "p95": 21.82,
+          "p99": 26.28
+        },
+        "process_cpu_seconds": 0.2306,
+        "peak_at_request_completion_rss_bytes": 32722944
+      },
+      "interrupted": {
+        "requests": 40,
+        "valid_payloads": 0,
+        "failures": 40,
+        "success_rate": 0.0,
+        "requests_per_second": 427.03,
+        "latency_ms": {
+          "median": 8.09,
+          "p95": 11.05,
+          "p99": 11.48
+        },
+        "process_cpu_seconds": 0.1534,
+        "peak_at_request_completion_rss_bytes": 32083968
+      },
+      "recovery_install_ms": 1.27,
+      "recovered": {
+        "requests": 40,
+        "valid_payloads": 40,
+        "failures": 0,
+        "success_rate": 1.0,
+        "requests_per_second": 286.55,
+        "latency_ms": {
+          "median": 12.3,
+          "p95": 16.99,
+          "p99": 19.56
+        },
+        "process_cpu_seconds": 0.2454,
+        "peak_at_request_completion_rss_bytes": 36220928
+      }
+    },
+    {
+      "round": 1,
+      "implementation": "guarded",
+      "before": {
+        "requests": 40,
+        "valid_payloads": 40,
+        "failures": 0,
+        "success_rate": 1.0,
+        "requests_per_second": 293.96,
+        "latency_ms": {
+          "median": 12.42,
+          "p95": 15.71,
+          "p99": 17.43
+        },
+        "process_cpu_seconds": 0.2366,
+        "peak_at_request_completion_rss_bytes": 35577856
+      },
+      "interrupted": {
+        "requests": 40,
+        "valid_payloads": 40,
+        "failures": 0,
+        "success_rate": 1.0,
+        "requests_per_second": 347.73,
+        "latency_ms": {
+          "median": 10.5,
+          "p95": 13.64,
+          "p99": 16.81
+        },
+        "process_cpu_seconds": 0.2072,
+        "peak_at_request_completion_rss_bytes": 35655680
+      },
+      "recovery_install_ms": 8.29,
+      "recovered": {
+        "requests": 40,
+        "valid_payloads": 40,
+        "failures": 0,
+        "success_rate": 1.0,
+        "requests_per_second": 335.42,
+        "latency_ms": {
+          "median": 11.01,
+          "p95": 14.64,
+          "p99": 15.26
+        },
+        "process_cpu_seconds": 0.2086,
+        "peak_at_request_completion_rss_bytes": 37748736
+      }
+    },
+    {
+      "round": 2,
+      "implementation": "guarded",
+      "before": {
+        "requests": 40,
+        "valid_payloads": 40,
+        "failures": 0,
+        "success_rate": 1.0,
+        "requests_per_second": 318.45,
+        "latency_ms": {
+          "median": 11.58,
+          "p95": 13.71,
+          "p99": 17.29
+        },
+        "process_cpu_seconds": 0.223,
+        "peak_at_request_completion_rss_bytes": 36511744
+      },
+      "interrupted": {
+        "requests": 40,
+        "valid_payloads": 40,
+        "failures": 0,
+        "success_rate": 1.0,
+        "requests_per_second": 324.25,
+        "latency_ms": {
+          "median": 10.93,
+          "p95": 14.09,
+          "p99": 14.37
+        },
+        "process_cpu_seconds": 0.2194,
+        "peak_at_request_completion_rss_bytes": 36618240
+      },
+      "recovery_install_ms": 8.19,
+      "recovered": {
+        "requests": 40,
+        "valid_payloads": 40,
+        "failures": 0,
+        "success_rate": 1.0,
+        "requests_per_second": 306.64,
+        "latency_ms": {
+          "median": 11.98,
+          "p95": 14.61,
+          "p99": 15.56
+        },
+        "process_cpu_seconds": 0.2301,
+        "peak_at_request_completion_rss_bytes": 36614144
+      }
+    },
+    {
+      "round": 2,
+      "implementation": "direct_write",
+      "before": {
+        "requests": 40,
+        "valid_payloads": 40,
+        "failures": 0,
+        "success_rate": 1.0,
+        "requests_per_second": 334.58,
+        "latency_ms": {
+          "median": 10.69,
+          "p95": 13.46,
+          "p99": 15.83
+        },
+        "process_cpu_seconds": 0.209,
+        "peak_at_request_completion_rss_bytes": 36626432
+      },
+      "interrupted": {
+        "requests": 40,
+        "valid_payloads": 0,
+        "failures": 40,
+        "success_rate": 0.0,
+        "requests_per_second": 406.07,
+        "latency_ms": {
+          "median": 8.45,
+          "p95": 10.68,
+          "p99": 13.54
+        },
+        "process_cpu_seconds": 0.1606,
+        "peak_at_request_completion_rss_bytes": 36655104
+      },
+      "recovery_install_ms": 1.31,
+      "recovered": {
+        "requests": 40,
+        "valid_payloads": 40,
+        "failures": 0,
+        "success_rate": 1.0,
+        "requests_per_second": 326.76,
+        "latency_ms": {
+          "median": 10.97,
+          "p95": 14.44,
+          "p99": 14.83
+        },
+        "process_cpu_seconds": 0.2158,
+        "peak_at_request_completion_rss_bytes": 37441536
+      }
+    },
+    {
+      "round": 3,
+      "implementation": "direct_write",
+      "before": {
+        "requests": 40,
+        "valid_payloads": 40,
+        "failures": 0,
+        "success_rate": 1.0,
+        "requests_per_second": 340.6,
+        "latency_ms": {
+          "median": 10.9,
+          "p95": 13.92,
+          "p99": 13.95
+        },
+        "process_cpu_seconds": 0.2106,
+        "peak_at_request_completion_rss_bytes": 39587840
+      },
+      "interrupted": {
+        "requests": 40,
+        "valid_payloads": 0,
+        "failures": 40,
+        "success_rate": 0.0,
+        "requests_per_second": 433.5,
+        "latency_ms": {
+          "median": 8.03,
+          "p95": 10.92,
+          "p99": 12.16
+        },
+        "process_cpu_seconds": 0.1518,
+        "peak_at_request_completion_rss_bytes": 37486592
+      },
+      "recovery_install_ms": 1.29,
+      "recovered": {
+        "requests": 40,
+        "valid_payloads": 40,
+        "failures": 0,
+        "success_rate": 1.0,
+        "requests_per_second": 339.62,
+        "latency_ms": {
+          "median": 10.8,
+          "p95": 13.4,
+          "p99": 15.0
+        },
+        "process_cpu_seconds": 0.2079,
+        "peak_at_request_completion_rss_bytes": 37453824
+      }
+    },
+    {
+      "round": 3,
+      "implementation": "guarded",
+      "before": {
+        "requests": 40,
+        "valid_payloads": 40,
+        "failures": 0,
+        "success_rate": 1.0,
+        "requests_per_second": 339.83,
+        "latency_ms": {
+          "median": 11.11,
+          "p95": 12.99,
+          "p99": 14.1
+        },
+        "process_cpu_seconds": 0.2041,
+        "peak_at_request_completion_rss_bytes": 37507072
+      },
+      "interrupted": {
+        "requests": 40,
+        "valid_payloads": 40,
+        "failures": 0,
+        "success_rate": 1.0,
+        "requests_per_second": 336.31,
+        "latency_ms": {
+          "median": 10.82,
+          "p95": 13.09,
+          "p99": 14.27
+        },
+        "process_cpu_seconds": 0.2089,
+        "peak_at_request_completion_rss_bytes": 37494784
+      },
+      "recovery_install_ms": 7.8,
+      "recovered": {
+        "requests": 40,
+        "valid_payloads": 40,
+        "failures": 0,
+        "success_rate": 1.0,
+        "requests_per_second": 339.11,
+        "latency_ms": {
+          "median": 10.76,
+          "p95": 13.64,
+          "p99": 15.04
+        },
+        "process_cpu_seconds": 0.2088,
+        "peak_at_request_completion_rss_bytes": 37478400
+      }
+    }
+  ]
+}
