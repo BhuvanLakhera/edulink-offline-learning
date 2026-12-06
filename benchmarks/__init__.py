@@ -1,0 +1,1 @@
+"""Synthetic offline bundle benchmarks."""
