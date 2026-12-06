@@ -1,6 +1,11 @@
-# Limitations
+# Scope and limitations
 
-- The importer publishes one local payload. It does not parse Kolibri channels, fetch bundles, authenticate a release signature or coordinate multiple files.
-- The guarantee is file-level visibility through the active path on a local filesystem with atomic same-directory replacement. On Windows an open file can block replacement. A caller can retry after the handle closes. Linux tests use WSL’s local temporary filesystem, and the Windows tests use the host temporary directory.
-- Tests cover handled failures. Forced process termination can leave temporary files. Power-loss durability, network filesystems and concurrent writer ordering were outside scope. Concurrent valid writers may finish in either order.
-- The operator provides a trusted digest. The benchmark uses generated data over loopback. It does not measure the original capstone, a deployed educational service or Raspberry Pi performance.
+The current implementation focuses on publishing one complete content bundle at a stable file path.
+
+- **Content integrity:** SHA-256 is checked against a digest provided by a trusted publisher. Release signature authentication is not implemented.
+- **Filesystem behavior:** Atomic replacement requires a supporting local filesystem. An open reader can block replacement on Windows; retry after the handle closes.
+- **Failure recovery:** Handled failures preserve the active bundle and clean up staging files. Forced termination can leave temporary files. Power-loss durability and network filesystems remain untested.
+- **Concurrent updates:** Concurrent valid writers may finish in either order. Multi-file transactions and writer ordering are not implemented.
+- **Application integration:** The importer does not fetch bundles, parse Kolibri channels or manage automatic retries.
+
+The benchmarks use generated content on Windows and Ubuntu WSL over localhost. They do not measure Raspberry Pi performance, the original capstone implementation or classroom-scale deployment.

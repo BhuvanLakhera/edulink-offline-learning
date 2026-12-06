@@ -1,33 +1,63 @@
-# EduLink offline content importer
+# EduLink — Offline Educational Content Delivery
 
-EduLink began in 2025 as a team capstone. A Raspberry Pi hosted the existing Kolibri platform for browser access over local Wi-Fi. The team documented content synchronization and simulated load testing. The original synchronization scripts, service and network configuration, and Locust workload were not recovered.
+How can students access digital lessons when an internet connection is unreliable or unavailable?
 
-This independent 2026 continuation addresses one problem. When an update is interrupted, an in-place write can leave readers with a partial bundle. The importer stages a new payload beside the active file, checks its SHA-256 against a trusted digest, flushes the contents, and atomically replaces the active path. The old file stays available during staging. This implementation has no running Kolibri integration.
+I started working on this problem during my 2025 capstone. Our team built a prototype using a Raspberry Pi 4B and [Kolibri](https://learningequality.org/kolibri/). I worked on the local Wi-Fi network, content synchronization and load testing. Students could open locally stored lessons in a browser without relying on a continuous internet connection.
 
-## Run locally
+In 2026, I revisited a specific problem with offline content updates: **what happens to the lessons already available if a new content transfer fails halfway through?**
 
-Use Python 3.10 or later. The importer and tests need only the standard library. Use generated or cleared content, a destination directory that already exists, and an expected SHA-256 from a trusted source.
+This repository contains the Python content importer I developed to address that problem, together with tests and benchmarks. It is a standalone continuation of EduLink, not the original Raspberry Pi or Kolibri application.
 
-```text
+## Keeping content available during updates
+
+Writing a new bundle directly over the existing file can leave the active content incomplete if the input stream fails. Instead, the importer follows four steps:
+
+1. Write the incoming bundle to a temporary file beside the active bundle.
+2. Compare its SHA-256 digest with the expected digest from a trusted source.
+3. Flush the verified file to the filesystem.
+4. Replace the active bundle atomically using `os.replace`.
+
+If a handled read, verification or replacement error occurs, the existing bundle remains available at its original path. A successful retry publishes the complete new bundle.
+
+## Results
+
+I compared the importer with a simple direct-write implementation using generated 1 MiB bundles. Each environment ran three matched rounds, with 40 HTTP requests per phase through four concurrent workers. A request counted as successful only if the returned payload matched the expected SHA-256 digest.
+
+| Environment | Direct write: complete after interruption | Guarded importer: complete after interruption |
+| --- | ---: | ---: |
+| Windows | 0/120 | 120/120 |
+| Ubuntu WSL | 0/120 | 120/120 |
+
+Both implementations returned complete updated content in 120/120 requests after a successful retry, in each environment.
+
+The extra integrity check and staging operation come at a cost: median successful retry installation time increased from 1.07 to 4.48 ms on Windows and from 1.29 to 8.19 ms on Ubuntu WSL. The objective here is content integrity, not faster writes.
+
+These are synthetic localhost measurements of the new importer, not Raspberry Pi performance measurements or a comparison against the original capstone implementation.
+
+[Benchmark protocol](benchmarks/protocol.md) · [Windows results](benchmarks/results/windows-localhost.json) · [Ubuntu WSL results](benchmarks/results/ubuntu-wsl-localhost.json)
+
+## Try it locally
+
+Python 3.10 or later is required. The importer and unit tests use the standard library.
+
+```bash
 python -m scripts.install_bundle source.bin active.bin EXPECTED_SHA256
 python -m unittest discover -s tests -v
+```
+
+Replace `EXPECTED_SHA256` with the trusted digest of the source bundle. The destination directory must already exist.
+
+To run the benchmark:
+
+```bash
 python -m pip install psutil
 python -m benchmarks.run --output benchmark-output/local.json
 ```
 
-## Matched benchmark
+The ten unit tests cover interrupted transfers, invalid digests, truncated and corrupted bundles, replacement failures, retry, repeated installation and concurrent reading. CI tests the importer on Ubuntu and Windows using Python 3.10 and 3.12.
 
-Four localhost HTTP workers requested generated 1 MiB bundles over three rounds with 40 requests per phase. Both strategies received the same input and halfway interruption. A request counted as successful only if it received the expected complete bundle. The direct-write strategy is a synthetic comparison, separate from the original capstone.
+## Current scope
 
-| Environment | Valid after interruption, direct / guarded | Valid after retry, direct / guarded | Median retry install, direct / guarded |
-| --- | ---: | ---: | ---: |
-| Windows localhost | 0/120 / 120/120 | 120/120 / 120/120 | 1.07 ms / 4.48 ms |
-| Ubuntu WSL localhost | 0/120 / 120/120 | 120/120 / 120/120 | 1.29 ms / 8.19 ms |
+The importer publishes a single file on a local filesystem supporting atomic replacement. It does not yet download content, manage automatic retries or integrate with Kolibri. On Windows, open file handles may prevent replacement; the caller can retry after the handle closes. Power-loss durability and network filesystems have not been tested.
 
-Guarding preserved complete content in this workload and increased successful install time. These are host and WSL measurements. The results cover neither Raspberry Pi performance nor a production network. [Protocol](benchmarks/protocol.md) · [Windows data](benchmarks/results/windows-localhost.json) · [WSL data](benchmarks/results/ubuntu-wsl-localhost.json)
-
-## Scope
-
-The installer accepts an existing bundle file or binary stream. It implements no download client, automatic retry policy or multi-file transaction. On Windows a normal open reader can prevent replacement. Retry after the handle closes. Readers must use the active file path rather than staging files. Network filesystems and power-loss recovery are untested.
-
-[Architecture](docs/architecture.md) · [Installation](docs/installation.md) · [Limitations](docs/limitations.md) · [Capstone context](docs/original-capstone.md)
+[Architecture](docs/architecture.md) · [Installation](docs/installation.md) · [Limitations](docs/limitations.md) · [Original EduLink project](docs/original-capstone.md)

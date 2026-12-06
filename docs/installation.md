@@ -1,5 +1,26 @@
-# Local installation
+# Running EduLink's content importer
 
-Use Python 3.10 or later. The importer and unit tests use the standard library. The benchmark uses psutil to sample process resources. Run `python -m pip install psutil` in a virtual environment if it is unavailable.
+Use Python 3.10 or later. No third-party dependencies are needed to import a bundle or run the tests.
 
-Use `python -m scripts.install_bundle source.bin active.bin EXPECTED_SHA256`. The destination parent must exist. Obtain the expected digest from the trusted publisher of the bundle. The command reads an existing source file. It does not configure networking or start Kolibri.
+From the repository root:
+
+```bash
+python -m scripts.install_bundle source.bin active.bin EXPECTED_SHA256
+```
+
+Provide an existing source file, an active destination path whose parent directory exists, and the expected SHA-256 digest obtained from a trusted publisher.
+
+Run the tests:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The benchmark additionally uses `psutil` to measure CPU time and memory usage. Install it in a virtual environment if needed:
+
+```bash
+python -m pip install psutil
+python -m benchmarks.run --output benchmark-output/local.json
+```
+
+The importer operates on local files and binary streams. It does not configure a Wi-Fi network, download a bundle or start Kolibri.
