@@ -1,12 +1,14 @@
 # EduLink — Offline Educational Content Delivery
 
+[Project overview and prototype](https://bhuvanlakhera.github.io/projects/edulink.html)
+
 How can students access digital lessons when an internet connection is unreliable or unavailable?
 
 I started working on this problem during my 2025 capstone. Our team built a prototype using a Raspberry Pi 4B and [Kolibri](https://learningequality.org/kolibri/). I worked on the local Wi-Fi network, content synchronization and load testing. Students could open locally stored lessons in a browser without relying on a continuous internet connection.
 
 ![Conceptual architecture of the 2025 EduLink prototype: a Raspberry Pi serves stored Kolibri lessons over local Wi-Fi and receives updates when the internet is available.](docs/diagrams/offline-learning.svg)
 
-*Local classroom learning network.* [Project overview and prototype](https://bhuvanlakhera.github.io/projects/edulink.html).
+*Local classroom learning network.*
 
 In 2026, I revisited a specific problem with offline content updates: **what happens to the lessons already available if a new content transfer fails halfway through?**
 
