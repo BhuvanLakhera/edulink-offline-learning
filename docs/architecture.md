@@ -1,13 +1,13 @@
 # How the content importer works
 
-The goal is to separate receiving an update from publishing it. Readers continue to access the current bundle while the replacement is being prepared.
+An update should not interrupt access to existing lessons. The importer keeps the active bundle untouched while it prepares and checks its replacement.
 
 - **Stage:** Read the incoming binary stream in chunks and write them to a unique temporary file in the same directory as the active file.
 - **Verify:** Calculate SHA-256 as the content arrives and compare it with the digest supplied by a trusted publisher.
 - **Flush:** Flush and synchronize the verified file before publication.
 - **Publish:** Use `os.replace` to replace the active path in one filesystem operation.
 
-A handled failure removes the staging file and leaves the previous active file in place. On a filesystem that supports atomic replacement, new readers opening the active path after publication see the new complete bundle. Readers that already have the old file open may continue reading it where the operating system permits.
+If staging, verification or replacement fails, the importer cleans up the temporary file and keeps the previous bundle. On a filesystem supporting atomic replacement, readers opening the active path after a successful update see the complete new bundle. Existing readers may continue reading the old file where the operating system permits.
 
 Windows can prevent replacement while a reader holds an open handle. The caller can retry once that handle is closed.
 

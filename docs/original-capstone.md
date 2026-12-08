@@ -1,11 +1,11 @@
 # EduLink: the original 2025 project
 
-EduLink started as a team capstone exploring access to educational content without continuous internet connectivity.
+Our goal with EduLink was to bring digital lessons to classrooms where continuous internet access was not practical.
 
-I built the Raspberry Pi integration for our prototype, including local wireless networking, content synchronization and load testing. We used Kolibri as the learning platform. The Raspberry Pi hosted educational resources, and students could join the local Wi-Fi network and open lessons in a browser. An upstream connection was needed to synchronize updates, not to access content already stored locally.
+I built the Raspberry Pi learning server, configured the local Wi-Fi network and content synchronization, and integrated Kolibri. Students connect to the Pi over Wi-Fi and open stored lessons in a browser. The server needs internet access to synchronize new material, but not to serve existing lessons.
 
-I used Locust to study how server responsiveness changed as simulated HTTP demand increased, with workloads of up to 50 simulated users. This was a load experiment, not a validation of physical classroom capacity.
+I used Locust to measure the server's HTTP response times under increasing demand, up to 50 simulated users. This measures server behavior under simulated load; it does not establish physical classroom capacity.
 
-The 2026 importer in this repository explores a narrower problem: keeping existing content intact when a replacement fails. The original Pi configuration, synchronization source and Locust workload are not included in this repository; the new importer is a separate implementation.
+In 2026, I revisited the content-update problem and built a standalone importer that preserves the previous bundle during a failed transfer. This repository contains the new implementation. The original Pi configuration, synchronization code and Locust workload are unavailable here.
 
 [Project overview and prototype photographs](https://bhuvanlakhera.github.io/projects/edulink.html)

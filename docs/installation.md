@@ -2,7 +2,13 @@
 
 Use Python 3.10 or later. No third-party dependencies are needed to import a bundle or run the tests.
 
-From the repository root:
+Try the interrupted-update example first. From the repository root:
+
+```bash
+python -m scripts.demo_interrupted_update
+```
+
+To import your own bundle:
 
 ```bash
 python -m scripts.install_bundle source.bin active.bin EXPECTED_SHA256

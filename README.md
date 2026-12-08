@@ -6,11 +6,11 @@ I started working on this problem during my 2025 capstone. Our team built a prot
 
 ![Conceptual architecture of the 2025 EduLink prototype: a Raspberry Pi serves stored Kolibri lessons over local Wi-Fi and receives updates when the internet is available.](docs/diagrams/offline-learning.svg)
 
-*2025 team capstone, shown conceptually.* [Prototype photograph and project overview](https://bhuvanlakhera.github.io/projects/edulink.html).
+*Local classroom learning network.* [Project overview and prototype](https://bhuvanlakhera.github.io/projects/edulink.html).
 
 In 2026, I revisited a specific problem with offline content updates: **what happens to the lessons already available if a new content transfer fails halfway through?**
 
-This repository contains the Python content importer I developed to address that problem, together with tests and benchmarks. It is a standalone continuation of EduLink, not the original Raspberry Pi or Kolibri application.
+I developed a standalone Python importer that keeps the previous content intact until its replacement is complete. The implementation, tests and benchmarks are available here. Integration with the original Raspberry Pi/Kolibri system is future work.
 
 ## Keeping content available during updates
 
@@ -25,7 +25,7 @@ If a handled read, verification or replacement error occurs, the existing bundle
 
 ![Direct writes leave an incomplete active file after an interruption; the standalone importer preserves the old file and publishes a verified new file on retry.](docs/diagrams/interrupted-update.svg)
 
-*2026 standalone importer. The diagram does not depict a deployed Kolibri integration.*
+*Staging an update keeps the active content intact if the transfer fails.*
 
 ## Results
 
@@ -38,9 +38,9 @@ I compared the importer with a simple direct-write implementation using generate
 
 Both implementations returned complete updated content in 120/120 requests after a successful retry, in each environment.
 
-The extra integrity check and staging operation come at a cost: median successful retry installation time increased from 1.07 to 4.48 ms on Windows and from 1.29 to 8.19 ms on Ubuntu WSL. The objective here is content integrity, not faster writes.
+Staging and integrity checks trade installation speed for reliable content: median successful retry time increased from 1.07 to 4.48 ms on Windows and from 1.29 to 8.19 ms on Ubuntu WSL.
 
-These are synthetic localhost measurements of the new importer, not Raspberry Pi performance measurements or a comparison against the original capstone implementation.
+These benchmarks use generated bundles and a localhost HTTP server. They measure the standalone importer against direct writes, rather than Raspberry Pi or Kolibri performance.
 
 ![Benchmark results: 0 of 120 versus 120 of 120 complete responses in each environment; direct versus guarded median retry times of 1.07 versus 4.48 ms on Windows and 1.29 versus 8.19 ms on Ubuntu WSL.](docs/diagrams/benchmark.svg)
 
@@ -66,7 +66,7 @@ After interruption: lesson bundle v1
 After retry: lesson bundle v2
 ```
 
-The [example](scripts/demo_interrupted_update.py) calls the real importer with a generated input stream that fails after the first chunk, checks that the old file and its path are preserved, and retries with the complete new bundle. It uses a temporary directory and requires no server, internet connection, or Raspberry Pi.
+The [example](scripts/demo_interrupted_update.py) interrupts an update after its first chunk, checks that the old file is intact, then retries with the complete bundle. It runs locally in a temporary directory; no server or Raspberry Pi is needed.
 
 To import your own local bundle:
 
