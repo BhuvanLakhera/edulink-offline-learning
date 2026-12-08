@@ -23,7 +23,7 @@ At higher load, the reported latency increased and throughput declined. These
 are historical report values, not a measured classroom capacity. The original
 Locust workload is not included. [Prototype and evaluation details](docs/original-capstone.md).
 
-## 2026 follow-on: reliable content updates
+## 2026: reliable content updates
 
 In 2026, I revisited a specific problem with offline content updates: **what happens to the lessons already available if a new content transfer fails halfway through?**
 
@@ -55,7 +55,7 @@ I compared the importer with a simple direct-write implementation using generate
 
 Both implementations returned complete updated content in 120/120 requests after a successful retry, in each environment.
 
-Staging and integrity checks trade installation speed for reliable content: median successful retry time increased from 1.07 to 4.48 ms on Windows and from 1.29 to 8.19 ms on Ubuntu WSL.
+Staging and integrity checks increase installation time: median successful retry time increased from 1.07 to 4.48 ms on Windows and from 1.29 to 8.19 ms on Ubuntu WSL.
 
 These benchmarks use generated bundles and a localhost HTTP server. They measure the standalone importer against direct writes, rather than Raspberry Pi or Kolibri performance.
 
@@ -101,10 +101,10 @@ python -m pip install psutil
 python -m benchmarks.run --output benchmark-output/local.json
 ```
 
-The ten unit tests cover interrupted transfers, invalid digests, truncated and corrupted bundles, replacement failures, retry, repeated installation and concurrent reading. CI tests the importer on Ubuntu and Windows using Python 3.10 and 3.12. [Test workflow and run history](https://github.com/BhuvanLakhera/edulink-offline-learning/actions/workflows/tests.yml).
+The ten unit tests cover interrupted transfers, invalid digests, truncated and corrupted bundles, replacement failures, retry, repeated installation and concurrent reading. CI tests the importer on Ubuntu and Windows using Python 3.10 and 3.12. [Automated tests and CI](https://github.com/BhuvanLakhera/edulink-offline-learning/actions/workflows/tests.yml).
 
-## Current scope
+## Integration and limitations
 
 The importer publishes a single file on a local filesystem supporting atomic replacement. It does not yet download content, manage automatic retries or integrate with Kolibri. On Windows, open file handles may prevent replacement; the caller can retry after the handle closes. Power-loss durability and network filesystems have not been tested.
 
-[Architecture](docs/architecture.md) · [Installation](docs/installation.md) · [Limitations](docs/limitations.md) · [Original EduLink project](docs/original-capstone.md)
+[Architecture](docs/architecture.md) · [Installation](docs/installation.md) · [Limitations](docs/limitations.md) · [2025 prototype and load testing](docs/original-capstone.md)
