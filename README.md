@@ -10,6 +10,21 @@ I started working on this problem during my 2025 capstone. Our team built a prot
 
 *Local classroom learning network.*
 
+## 2025 prototype: load testing
+
+The capstone report gives the following Locust results under simulated user load:
+
+| Simulated users | Throughput (requests/s) | p95 response time (s) |
+|---:|---:|---:|
+| 20 | 4.9 | 5.3 |
+| 50 | 4.0 | 12.0 |
+
+At higher load, the reported latency increased and throughput declined. These
+are historical report values, not a measured classroom capacity. The original
+Locust workload is not included. [Prototype and evaluation details](docs/original-capstone.md).
+
+## 2026 follow-on: reliable content updates
+
 In 2026, I revisited a specific problem with offline content updates: **what happens to the lessons already available if a new content transfer fails halfway through?**
 
 I developed a standalone Python importer that keeps the previous content intact until its replacement is complete. The implementation, tests and benchmarks are available here. Integration with the original Raspberry Pi/Kolibri system is future work.
@@ -29,9 +44,9 @@ If a handled read, verification or replacement error occurs, the existing bundle
 
 *Staging an update keeps the active content intact if the transfer fails.*
 
-## Results
+## 2026 importer benchmark
 
-I compared the importer with a simple direct-write implementation using generated 1 MiB bundles. Each environment ran three matched rounds, with 40 HTTP requests per phase through four concurrent workers. A request counted as successful only if the returned payload matched the expected SHA-256 digest.
+I compared the importer with a simple direct-write implementation using generated 1 MiB bundles. Each environment ran three matched rounds, with 40 HTTP requests per phase through four concurrent workers. A valid response required HTTP status 200 and a payload matching the expected SHA-256 digest.
 
 | Environment | Direct write: complete after interruption | Guarded importer: complete after interruption |
 | --- | ---: | ---: |
@@ -86,7 +101,7 @@ python -m pip install psutil
 python -m benchmarks.run --output benchmark-output/local.json
 ```
 
-The ten unit tests cover interrupted transfers, invalid digests, truncated and corrupted bundles, replacement failures, retry, repeated installation and concurrent reading. CI tests the importer on Ubuntu and Windows using Python 3.10 and 3.12.
+The ten unit tests cover interrupted transfers, invalid digests, truncated and corrupted bundles, replacement failures, retry, repeated installation and concurrent reading. CI tests the importer on Ubuntu and Windows using Python 3.10 and 3.12. [Test workflow and run history](https://github.com/BhuvanLakhera/edulink-offline-learning/actions/workflows/tests.yml).
 
 ## Current scope
 
